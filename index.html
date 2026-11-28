@@ -1707,6 +1707,18 @@ function stageClear(){
   $('#sl').onclick=()=>stageSelect(S.kind);$('#gc').onclick=gachaScreen;$('#hm').onclick=home;
 }
 newGame(savedParty());st.over=true;
+/* 自動アップデート（GitHub Pagesで開いたとき）：新しい版が出ていたら、ホーム画面にいるときに読み込みなおす */
+const APPV='20261128-1';
+const UPD_OK=location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname);
+try{if(UPD_OK&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}catch(e){}
+async function verCheck(){
+  try{if(!UPD_OK||(window.TUT&&TUT.on)||typeof TUT!=='undefined'&&TUT.on)return;const o=$('#ov');if(!$('#ov .panel.home')||o.classList.contains('hide'))return;
+    const last=+(sessionStorage.getItem('pochi_rl')||0);if(Date.now()-last<60000)return;
+    const t=await(await fetch('index.html?chk='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const APPV='([^']+)'/);
+    if(m&&m[1]!==APPV){sessionStorage.setItem('pochi_rl',Date.now());save();location.reload()}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{UPD_OK&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(verCheck,800)}});
+setTimeout(verCheck,3000);setInterval(verCheck,10*60*1000);
 home();(async()=>{const k=devStored();if(k){if(await devOk(k)){setAccount('dev');home()}else{try{localStorage.removeItem('pochi_devkey')}catch(e){}}}setTimeout(()=>{BOOT=false;if(ACCOUNT==='main'&&!SAVE.tut)tutorialAsk()},300)})();
 window.__dbg={rollOne,rollOf,GACHA,stageClear:()=>stageClear(),stages:()=>STAGES,roster:()=>ROSTER,setH:(p,n)=>{const h=ROSTER.find(x=>x.num===n);p.h={...h,hp:p.h.hp,atk:p.h.atk,el:p.h.el}},board:()=>board,divs,paint,st:()=>st,party:()=>party,foes:()=>foes,FXD,ctx,runFx,doSkill,setPose,attack,executeTurn,spawnWave,enemyAct,waveClear,enemyPhase,gachaShow};
 }
