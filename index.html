@@ -114,6 +114,7 @@ body{background:#120d24;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic Pr
 .ult .stamp{position:absolute;left:6%;top:56%;font-size:46px;font-weight:900;color:#fff;background:linear-gradient(#ffcf3a,#ff4b1a);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px #fff;transform:rotate(-8deg);animation:stamp .35s cubic-bezier(.3,1.8,.5,1)}
 .ult .shout{position:absolute;left:8%;top:14%;background:#fff;color:#111;font-size:20px;font-weight:900;padding:10px 14px;border-radius:18px;border:3px solid #111;max-width:60%;animation:stamp .4s .15s both cubic-bezier(.3,1.8,.5,1)}
 #cine{position:absolute;left:0;top:0;z-index:45;display:none;pointer-events:none}
+#autoBtn{pointer-events:auto;font:inherit;font-weight:900;font-size:11px;color:#fff;background:#000a;border:2px solid #fff6;border-radius:10px;height:34px;padding:0 8px;margin-right:6px;cursor:pointer;flex:none}#autoBtn.on{background:linear-gradient(#3fe07a,#0a8a3a);border-color:#fff;box-shadow:0 0 10px #3fe07a;animation:autop 1s infinite alternate}@keyframes autop{to{box-shadow:0 0 18px #3fe07a}}
 #pauseBtn{pointer-events:auto;font:inherit;font-weight:900;color:#fff;background:#000a;border:2px solid #fff6;border-radius:10px;width:34px;height:34px;margin-right:6px;cursor:pointer;flex:none}
 #hud>.lb{flex:1}
 .rar{font-size:10px;font-weight:900;letter-spacing:-1px}
@@ -455,13 +456,42 @@ body.menu #app{display:none}
 .unit.ally.myturn::after{content:'▼';position:absolute;left:50%;top:-14px;transform:translateX(-50%);color:#ffe14a;font-size:16px;text-shadow:0 0 6px #000;animation:myt .6s infinite alternate}
 @keyframes myt{to{transform:translate(-50%,-5px)}}
 #whoturn{position:absolute;left:0;right:0;bottom:34px;z-index:6;pointer-events:none;text-align:center;font-weight:900;font-size:14px}#whoturn span{color:#fff;background:color-mix(in srgb,var(--hc) 70%,#000);padding:2px 12px;border-radius:12px;box-shadow:0 0 10px var(--hc)}
+
+.rar.r6{background:linear-gradient(90deg,#ff5a5a,#ffb33a,#ffe14a,#5aff8a,#5ac8ff,#8a7bff,#ff5ac8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 3px #fff9);letter-spacing:-1px}
+@keyframes r6glow{0%{box-shadow:inset 0 0 0 2px #ff5a5a,0 0 10px #ff5a5a}25%{box-shadow:inset 0 0 0 2px #ffe14a,0 0 10px #ffe14a}50%{box-shadow:inset 0 0 0 2px #5aff8a,0 0 10px #5aff8a}75%{box-shadow:inset 0 0 0 2px #5ac8ff,0 0 10px #5ac8ff}100%{box-shadow:inset 0 0 0 2px #ff5ac8,0 0 10px #ff5ac8}}
+.pc.r6,.card.r6{animation:r6glow 2s linear infinite alternate}.gc.r6{animation:r6glow 1.2s linear infinite alternate}
+.gsh .gk.r6 .gkb{animation:r6glow .5s linear infinite alternate}
+.gsh .gcut.r6 .cr{background:repeating-conic-gradient(#ff5a5a 0 3deg,#ffe14a 3deg 6deg,#5aff8a 6deg 9deg,#5ac8ff 9deg 12deg,#b67bff 12deg 15deg,#fff 15deg 17deg,#05010f 17deg 26deg);animation:rspin 2.5s linear infinite}
+.gsh .gcut.r6 img{filter:drop-shadow(0 0 30px #fff) drop-shadow(0 0 50px #ff5ac8);height:66%}
+.gsh .gcut.r6 .cs{background:linear-gradient(90deg,#ff5a5a,#ffe14a,#5aff8a,#5ac8ff,#ff5ac8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;font-size:32px;filter:drop-shadow(0 0 6px #fff)}
+@keyframes huer{to{filter:hue-rotate(360deg)}}
+.gsh.up3 .gsky{background:radial-gradient(ellipse at 50% 55%,#ffffffaa,#ff5ac8 22%,#3a0a6a 55%,#000 85%);animation:huer 1.4s linear infinite}
+.gsh.up3 .gorb2{width:170px;height:170px;margin-left:-85px;background:conic-gradient(#ff5a5a,#ffe14a,#5aff8a,#5ac8ff,#b67bff,#ff5a5a);box-shadow:0 0 60px #fff,0 0 120px #ff5ac8;animation:oshake .06s 24 alternate}
+.gsh.up3 .gpil{width:260px;background:linear-gradient(90deg,transparent,#fff,#ff5ac8,#5ac8ff,#ffe14a,#fff,transparent)}
+.gsh.up3::before{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;border:6px solid;border-image:linear-gradient(90deg,#ff5a5a,#ffe14a,#5aff8a,#5ac8ff,#ff5ac8) 1;animation:huer 1s linear infinite}
+.gtabs{display:flex;gap:4px;margin-top:8px;overflow-x:auto}.gtab{flex:1;min-width:62px;border:2px solid #fff3;border-radius:10px;background:#120828;color:#fff;padding:3px 2px;font:900 10px sans-serif;cursor:pointer}.gtab img{width:38px;height:38px;border-radius:50%;display:block;margin:0 auto 2px;box-shadow:0 0 0 2px var(--hc)}.gtab span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtab.on{border-color:#ffe14a;background:color-mix(in srgb,var(--hc) 45%,#120828);box-shadow:0 0 10px #ffe14a88}
+.gban.r6b{border-image:linear-gradient(90deg,#ff5a5a,#ffe14a,#5aff8a,#5ac8ff,#ff5ac8) 1;border-width:3px;border-radius:0}
+.ggau{margin:10px 0;padding:8px;border-radius:12px;background:#0006;border:1px solid #fff2}.ggt{font-size:12px;font-weight:900}.ggt b{font-size:18px;color:#ffe14a}
+.ggbar{position:relative;height:14px;border-radius:7px;background:#ffffff1a;margin:4px 0 16px;overflow:visible}.ggbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#b67bff,#ffd23f,#ff5ac8)}.ggbar em{position:absolute;top:14px;transform:translateX(-100%);font:900 10px sans-serif;font-style:normal;color:#fff8}.ggbar em::before{content:'';position:absolute;right:0;top:-14px;width:2px;height:14px;background:#fff8}.ggbar em.ok{color:#ffe14a}
+.gtks{display:flex;gap:6px}.gtk{flex:1;border:0;border-radius:10px;padding:6px 2px;color:#fff;font:900 12px sans-serif;cursor:pointer;background:linear-gradient(#7a3ccf,#4a1a8a);box-shadow:0 3px 0 #2a0a5a}.gtk.t5{background:linear-gradient(#ffd23f,#d88a00);color:#4a1a00;box-shadow:0 3px 0 #7a4a00}.gtk.t6{background:linear-gradient(90deg,#ff5a5a,#ffb33a,#5aff8a,#5ac8ff,#b67bff);box-shadow:0 3px 0 #5a1a5a;text-shadow:0 1px 2px #000}.gtk small{display:block;font-size:10px;opacity:.85}.gtk:disabled{filter:grayscale(1) brightness(.6);cursor:default}
+.grate{margin:6px 0;font-size:12px;background:#0005;border-radius:10px;padding:4px 8px}.grate summary{cursor:pointer;font-weight:900}.grate table{width:100%;border-collapse:collapse;margin-top:4px}.grate td{padding:1px 4px;border-bottom:1px solid #fff1}.grate td:last-child{text-align:right;font-variant-numeric:tabular-nums}.grate tr.rh th{text-align:left;padding-top:6px}.grate tr.pu td{color:#ffe14a}.grate b{font-size:10px;background:#ff2a5a;border-radius:4px;padding:0 4px;color:#fff}
+
+#coach{position:fixed;inset:0;z-index:9000;pointer-events:auto;display:none;touch-action:none}
+#coach .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 0 3px #ffe14a,0 0 20px 6px #ffe14a88;animation:coachp 1s infinite alternate;transition:all .25s}
+@keyframes coachp{to{box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 0 4px #fff,0 0 30px 10px #ffe14a}}
+#coach .bub{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,90vw);background:#fff;color:#2a1a40;border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px #0008;border:3px solid #ffe14a;pointer-events:auto}
+#coach .bub p{margin:0;font-size:14px;font-weight:800;line-height:1.5}#coach .bub b{color:#d0306a}
+#coach .bub button{margin:8px 0 0 auto;border:0;border-radius:10px;background:linear-gradient(#ff7ab0,#e0306a);color:#fff;font:900 14px sans-serif;padding:6px 16px;cursor:pointer}
+.sync{background:#0005;border-radius:12px;padding:8px 10px;margin:8px 0}.sync h3{margin:0 0 4px;font-size:15px}.sync p{margin:4px 0;font-size:12px;line-height:1.5}.sync .ok{color:#3fe07a}
+.sync textarea{width:100%;box-sizing:border-box;height:64px;margin:6px 0;border-radius:8px;border:1px solid #fff4;background:#000a;color:#fff;font:11px monospace;padding:6px;word-break:break-all}
+.sync .big{margin:4px 0}
 </style>
 </head>
 <body>
 <div id="app">
   <section id="battle">
     <div id="foes"></div><div id="allies"></div>
-    <div id="hud"><button id="pauseBtn" aria-label="メニュー">Ⅱ</button><div class="lb" id="stageLbl">BATTLE 1/3<small>ステージ 1</small></div><div><div id="taps">のこり<b>4</b></div><div id="buff"></div><div id="status"></div></div></div>
+    <div id="hud"><div style="display:flex;align-items:flex-start"><button id="pauseBtn" aria-label="メニュー">Ⅱ</button><button id="autoBtn" aria-label="オートプレイ">AUTO</button><div class="lb" id="stageLbl">BATTLE 1/3<small>ステージ 1</small></div></div><div><div id="taps">のこり<b>4</b></div><div id="buff"></div><div id="status"></div></div></div>
     <div id="whoturn"></div>
     <div id="teamhp"><div class="bar"><i id="hpbar"></i><span id="hptxt"></span></div></div>
     <div id="banner"></div>
@@ -484,6 +514,8 @@ body.menu #app{display:none}
 <script src="choreo.js"></script>
 <script src="sig.js"></script>
 <script src="sig3.js"></script>
+<script src="sig6.js"></script>
+<script src="sigw.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -542,6 +574,16 @@ const NEW=[
 [39,'wood','f','トゲトゲン','砂漠の守り人',860,110,26,'トゲ乱射','nuke','千本トゲ大砲','チクッとするゾ'],
 [40,'water','f','コスモ','星の探査ロボ',700,110,24,'スターシュート','heal','リペアビーム','ピピッ、修理するヨ'],
 [41,'dark','f','カオス・ゼノン','混沌の終焉神',1150,170,34,'五元崩壊斬','aoe','エレメンタル・アポカリプス','五つの力よ、ひとつになれ'],
+[42,'dark','r','ヴァルザード','冥焔の邪竜王',1350,205,36,'冥焔ブレス','aoe','アビス・ノヴァブレス','すべて、冥き炎に還れ'],
+[43,'light','f','セラフィエル','天輪の熾天使',1250,215,36,'聖光剣','nuke','天輪聖剣・セラフィックジャッジ','天の裁きを、ここに'],
+[44,'dark','f','グリモア・レクス','冥鎖の死霊皇',1200,200,36,'冥鎖縛り','buff','冥鎖の大葬列','我が軍勢よ、起きよ'],
+[45,'water','f','ティタノス','蒼雷の古代巨神',1500,190,36,'浮岩の拳','aoe','タイタンフォール','大地よ、天より降れ'],
+[46,'fire','l','アグニ・フェネクス','紅蓮の不死神鳥',1300,195,36,'紅蓮の羽ばたき','heal','輪廻天焔・鳳凰陣','燃え尽きても、何度でも'],
+[47,'wood','f','シルヴァン','翠嵐の弓聖',760,150,32,'リーフアロー','nuke','翠嵐穿神矢','森の声が、矢を導く'],
+[48,'wood','f','エルダーグラン','古樹の守護巨人',980,125,32,'大樹の拳','buff','大地鳴動・グランドルーツ','根よ、大地を揺るがせ'],
+[49,'wood','f','エルミナス','翠玉の大賢者',780,135,32,'翠玉の光弾','heal','翠玉の聖樹陣','芽吹け、命の光よ'],
+[50,'wood','r','フェンリーフ','森牙の狼王',840,150,32,'森牙の爪','nuke','翠牙千裂','群れよ、牙を剥け'],
+[51,'wood','l','ユグドラシオン','世界樹の神竜',1400,200,36,'翠嵐ブレス','aoe','神樹降臨・ユグドラシル','芽吹け、世界の根よ'],
 ].map(a=>({id:'n'+a[0],num:a[0],el:a[1],face:a[2],name:a[3],title:a[4],hp:a[5],atk:a[6],max:a[7],waza:a[8],sk:a[9],skill:a[10],line:a[11]}));
 const OLD=[
   {id:'homura',el:'fire',name:'ほむら',hair:'#b3261e',style:'spiky',hp:650,atk:125,max:28,waza:'かえん斬り',sk:'nuke',skill:'ばくえん斬り'},
@@ -555,10 +597,10 @@ const OLD=[
   {id:'yoru',el:'dark',name:'よる',hair:'#2b1846',style:'spiky',hp:660,atk:120,max:30,waza:'かげうち',sk:'aoe',skill:'やみの波動'},
   {id:'kurone',el:'dark',name:'くろね',hair:'#5b2a8c',style:'cap',hp:690,atk:105,max:26,waza:'のろいの爪',sk:'nuke',skill:'かげしばり'}
 ].map(h=>({...h,title:'ミニヒーローズ',line:'いくよ！'}));
-const RAR={41:5,21:5,22:5,23:5,28:5,29:5,30:5,31:5,34:5,36:5,2:4,5:4,7:4,10:4,12:4,15:4,16:4,19:4,24:4,26:4,27:4,32:4,35:4,37:4,38:4}; // 見直し後（★5:9体・★4:15体・★3:16体）
+const RAR={47:5,48:5,49:5,50:5,51:6,42:6,43:6,44:6,45:6,46:6,41:5,21:5,22:5,23:5,28:5,29:5,30:5,31:5,34:5,36:5,2:4,5:4,7:4,10:4,12:4,15:4,16:4,19:4,24:4,26:4,27:4,32:4,35:4,37:4,38:4}; // 見直し後（★5:9体・★4:15体・★3:16体）
 NEW.forEach(h=>h.rar=RAR[h.num]||3);OLD.forEach(h=>h.rar=2);
 const ROSTER=[...NEW,...OLD];
-const RM={2:.75,3:1.25,4:2,5:2.8},RA={2:.75,3:1.3,4:2.2,5:3.2},SKR={2:.85,3:1,4:1.15,5:1.3}; // レア度ごとの体力・攻撃・必殺技の倍率
+const RM={2:.75,3:1.25,4:2,5:2.8,6:3.8},RA={2:.75,3:1.3,4:2.2,5:3.2,6:4.4},SKR={2:.85,3:1,4:1.15,5:1.3,6:1.5}; // レア度ごとの体力・攻撃・必殺技の倍率
 // ---- アカウント（通常／開発者） ----
 let ACCOUNT='main';try{ACCOUNT=localStorage.getItem('pochi_account')==='dev'?'dev':'main'}catch(e){}
 const saveKey=()=>ACCOUNT==='dev'?'pochi_save_dev':'pochi_save3';
@@ -569,8 +611,43 @@ function loadSave(){
   OLD.forEach(h=>{if(!SAVE.own[h.id])SAVE.own[h.id]=1});
   if(ACCOUNT==='dev'){ROSTER.forEach(h=>{if(!SAVE.own[h.id])SAVE.own[h.id]=1});STAGES.forEach((_,i)=>SAVE.clear[i]=true);SAVE.coins=Math.max(SAVE.coins,99999)}
 }
-function save(){try{localStorage.setItem(saveKey(),JSON.stringify(SAVE))}catch(e){}}
-function setAccount(a){ACCOUNT=a;try{localStorage.setItem('pochi_account',a)}catch(e){}loadSave();save()}
+let BOOT=true;
+function save(){if(!BOOT)SAVE.ts=Date.now();try{localStorage.setItem(saveKey(),JSON.stringify(SAVE))}catch(e){}cloudPush()}
+// ---------- スマホ・PC連携 ----------
+// ① claude.ai 上で開いたとき：同じアカウントなら自動でクラウドに保存して端末どうしで同期
+const CLOUD={db:null,uid:null,ok:false,unsub:null,timer:0,busy:false,last:0};
+const cloudDoc=()=>CLOUD.db.collection('data/users/'+CLOUD.uid).doc(ACCOUNT==='dev'?'save_dev':'save_main');
+function cloudPush(){if(!CLOUD.ok)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(async()=>{if(CLOUD.busy){cloudPush();return}CLOUD.busy=true;try{const body={v:1,ts:SAVE.ts||Date.now(),save:JSON.parse(JSON.stringify(SAVE))};await cloudDoc().set(body);CLOUD.last=body.ts}catch(e){if(e&&e.code==='invalid_argument'){CLOUD.ok=false}}CLOUD.busy=false},1500)}
+function adoptRemote(r,why){if(!r||!r.save||typeof r.save!=='object')return false;if((r.ts||0)<=(SAVE.ts||0))return false;
+  SAVE={coins:300,own:{},clear:{},art:true,party:[],...r.save};try{localStorage.setItem(saveKey(),JSON.stringify(SAVE))}catch(e){}
+  if(st.over){const o=$('#ov');if(o&&o.classList.contains('screen')&&o.querySelector('.hm2'))home()}
+  toast(why||'別の端末のデータを読み込みました');return true}
+function cloudWatch(){if(CLOUD.unsub)CLOUD.unsub();CLOUD.unsub=cloudDoc().onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const r=s.data();if(r&&r.ts&&r.ts!==CLOUD.last&&(r.ts||0)>(SAVE.ts||0)&&st.over)adoptRemote(r)},()=>{})}
+(async()=>{try{if(!window.claude||typeof claude.use!=='function')return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  CLOUD.db=db;CLOUD.uid=id;CLOUD.ok=true;
+  const s=await cloudDoc().get();if(s.exists){const r=s.data();if(!adoptRemote(r,'クラウドのセーブデータを読み込みました'))cloudPush()}else cloudPush();
+  cloudWatch();const b=$('#cloudSt');if(b)b.textContent='クラウド同期中'}catch(e){}})();
+// ② どこでも使える「引き継ぎコード」（スマホ⇔PCでコピーして貼るだけ）
+const b64u={enc:u8=>{let s='';u8.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}};
+async function zip(u8,mode){const cs=mode==='c'?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw');const out=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await out.arrayBuffer())}
+async function makeCode(){const json=new TextEncoder().encode(JSON.stringify({a:ACCOUNT,s:SAVE}));if(window.CompressionStream){return 'PH1-'+b64u.enc(await zip(json,'c'))}return 'PH0-'+b64u.enc(json)}
+async function readCode(code){code=(code||'').trim().replace(/\s+/g,'');const m=/^PH([01])-(.+)$/.exec(code);if(!m)throw new Error('code');let u=b64u.dec(m[2]);if(m[1]==='1')u=await zip(u,'d');const o=JSON.parse(new TextDecoder().decode(u));if(!o||!o.s||typeof o.s!=='object'||typeof o.s.own!=='object')throw new Error('data');return o}
+function syncScreen(){
+  const p=screen(`<h2>データ連携</h2>
+  <div class="sync"><h3>自動同期（claude.ai）</h3><p>${CLOUD.ok?'<b class="ok">ON</b>：このゲームを claude.ai で開いているときは、同じアカウントのスマホとPCで自動的にセーブデータが同期されます。':'このページでは自動同期が使えません（claude.ai にログインしてアーティファクトとして開くと使えます）。下の「引き継ぎコード」を使ってください。'}</p></div>
+  <div class="sync"><h3>引き継ぎコード</h3><p>① 今の端末で「コードを発行」→ コピー<br>② もう一方の端末で「コードを入力」に貼りつけて読み込む</p>
+   <button class="big" id="mkc">コードを発行</button><textarea id="cout" readonly placeholder="ここにコードが出ます"></textarea><button class="big sub2" id="cpc">コピー</button>
+   <textarea id="cin" placeholder="ここにコードを貼りつけ"></textarea><button class="big" id="rdc">コードを入力して読み込む</button>
+   <p class="sub">※読み込むと、この端末のデータは上書きされます</p></div>
+  <button class="big sub2" id="bk">もどる</button>`);
+  $('#mkc').onclick=async()=>{try{$('#cout').value=await makeCode();toast('コードを発行しました')}catch(e){toast('コードを作れませんでした')}};
+  $('#cpc').onclick=async()=>{const t=$('#cout').value;if(!t){toast('先にコードを発行してね');return}try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch(e){$('#cout').select();document.execCommand&&document.execCommand('copy');toast('コピーしました')}};
+  $('#rdc').onclick=async()=>{let o;try{o=await readCode($('#cin').value)}catch(e){toast('コードが正しくありません');return}
+    if(!confirm('この端末のデータを、コードのデータで上書きします。よろしいですか？'))return;
+    ACCOUNT=o.a==='dev'?'dev':'main';try{localStorage.setItem('pochi_account',ACCOUNT)}catch(e){}SAVE={coins:300,own:{},clear:{},art:true,party:[],...o.s};save();if(CLOUD.ok)cloudWatch();toast('データを引き継ぎました！');home()};
+  $('#bk').onclick=home;
+}
+function setAccount(a){ACCOUNT=a;try{localStorage.setItem('pochi_account',a)}catch(e){}loadSave();save();if(CLOUD.ok){cloudDoc().get().then(s=>{if(s.exists)adoptRemote(s.data())}).catch(()=>{});cloudWatch()}}
 const LV_MAX=10;const lvOf=h=>Math.max(1,Math.min(LV_MAX,SAVE.own[h.id]||1));const lbOf=h=>lvOf(h)-1;
 const statHP=h=>Math.round(h.hp*RM[h.rar]*(1+.08*lbOf(h))),statATK=h=>Math.round(h.atk*RA[h.rar]*(1+.08*lbOf(h)));
 const lvHTML=h=>`<span class="lv${lvOf(h)>=LV_MAX?' max':''}">Lv${lvOf(h)>=LV_MAX?'MAX':lvOf(h)}</span>`;
@@ -605,7 +682,10 @@ STAGES.forEach(S=>{if(S.kind==='kourin'||S.kind==='final')S.drop='n'+S.boss;if(S
 const CH_NAME={1:'第1章 はじまりの大地',2:'第2章 星の果てへ'};
 const DIFF_COL={'上級':'#3fa9ff','超級':'#b67bff','極級':'#ff5a3a','究極':'#ffd23f','終焉':'#ff2a5a'};
 const NW=()=>(st.S&&st.S.waves)||3;
-const GACHA={one:100,ten:900,rate:{5:.05,4:.22,3:.73},dupCoin:{3:20,4:60,5:200}};
+// ガチャ：通常 ★6 0.1%・★5 5%・★4 20%・★3 74.9%。★6の70%はピックアップ、残りを他の★6で等分
+const GACHA={one:100,ten:900,rate:{6:.001,5:.05,4:.20,3:.749},puShare:.7,gauge:{3:1,4:2,5:3,6:10},
+  tickets:[{id:'t4',need:50,name:'★4以上確定',rate:{6:.005,5:.195,4:.8}},{id:'t5',need:100,name:'★5以上確定',rate:{6:.05,5:.95}},{id:'t6',need:300,name:'★6確定',rate:{6:1}}]};
+const BANNERS=[51,42,43,44,45,46];
 loadSave();
 const FACE={};NEW.forEach(h=>{FACE[h.num]=h.face;if(h.num===41)h.ex=true});
 const BOSS_IDS=[21,5,24,29,30,2,20,23,28,10,34,36,32];
@@ -855,6 +935,16 @@ const FXD={
    waza:async x=>{const T=x.tp();squash(x.me,300);await sleep(250);await rain(T,{n:20,spread:90,shape:'needle',col:'#8be36b',size:9,dur:.25,stag:.025,onLand:()=>x.hit(1/20)});spikes(x.tg(),{col:'#4a8a2a',edge:'#ff9fd0',n:6,h:70,spread:110});shakeApp();burst(T,{col:'#ff9fd0',n:12,shape:'leaf',size:5,spd:200})}},
 40:{atk:async x=>{hopM(x.me,10,360);const P=up(x.mp(),10),T=x.tp();await proj(P,T,{shape:'star',size:10,col:'#ffe14a',spin:20,dur:.36,trail:8});burst(T,{col:'#8fdcff',n:10,shape:'star',size:3,spd:160});x.hit(1)},
    waza:async x=>{const T=x.tp();reticle(T,{col:'#5ac8ff',life:.7});await hopM(x.me,16,300);await sleep(300);beam(up(x.mp(),12),T,{col:'#5ac8ff',w:30,life:.6});shakeApp();for(let i=0;i<3;i++){burst(T,{col:'#ffe14a',n:8,shape:'star',size:4,spd:220});x.hit(1/3);await sleep(140)}}},
+47:{atk:async x=>{await hopM(x.me,8,240);const P=up(x.mp(),16),T=x.tp();for(let i=0;i<3;i++){proj(P,T,{shape:'arrow',size:9,col:'#6aff5a',dur:.2,trail:8});await sleep(80)}await sleep(120);for(let i=0;i<3;i++){burst(T,{col:'#b8ff6a',n:8,shape:'leaf',size:4,spd:180});x.hit(1/3);await sleep(70)}},waza:async x=>{x.hit(1)}},
+48:{atk:async x=>{await mvTo(x,.8,240);const T=x.tp();burst(T,{col:'#8a7560',n:10,shape:'rock',size:6,spd:220,grav:500});burst(T,{col:'#6aff5a',n:10,shape:'leaf',size:5,spd:200});ring(x.tg(),{col:'#b8ff6a',r1:80,sy:.3,w:6});x.hit(1);shakeApp();await sleep(150);await mvBack(x)},waza:async x=>{x.hit(1)}},
+49:{atk:async x=>{await hopM(x.me,10,280);const P=up(x.mp(),24),T=x.tp();for(let i=0;i<3;i++){proj(P,T,{shape:'orb',size:8,col:i%2?'#8affd0':'#6aff5a',dur:.3,trail:8,arc:-40+i*40});await sleep(80)}await sleep(200);burst(T,{col:'#8affd0',n:12,shape:'star',size:3,spd:180});for(let i=0;i<3;i++){x.hit(1/3);await sleep(80)}},waza:async x=>{x.hit(1)}},
+50:{atk:async x=>{await mvTo(x,.9,120);const T=x.tp();for(const a of [-.9,.9,-.3,.3]){slash(T,{col:'#6aff5a',ang:a,len:90,w:8,bend:.4});x.hit(1/4);await sleep(70)}burst(T,{col:'#b8ff6a',n:12,shape:'leaf',size:4,spd:220});shakeApp();await mvBack(x)},waza:async x=>{x.hit(1)}},
+51:{atk:async x=>{await lungeM(x,18,260);const P=up(x.mp(),20),T=x.tp();beam(P,T,{col:'#6aff5a',w:22,life:.42});for(let i=0;i<3;i++){burst(T,{col:i%2?'#ffd23f':'#b8ff6a',n:10,shape:'leaf',size:5,spd:200});x.hit(1/3);await sleep(110)}shakeApp()},waza:async x=>{x.hit(1)}},
+42:{atk:async x=>{await lungeM(x,18,260);const P=up(x.mp(),14),T=x.tp();beam(P,T,{col:'#b06aff',w:22,life:.42});for(let i=0;i<3;i++){burst(T,{col:i%2?'#ffffff':'#b06aff',n:10,spd:200});x.hit(1/3);await sleep(110)}shakeApp()},waza:async x=>{x.hit(1)}},
+43:{atk:async x=>{await mvTo(x,.85,170);const T=x.tp();for(const a of [-1.1,1.1,0]){slash(T,{col:'#ffd23f',ang:a,len:120,w:11,bend:.25});burst(T,{col:'#fff6c0',n:8,spd:180,shape:'star',size:3});x.hit(1/3);await sleep(110)}shakeApp();await mvBack(x)},waza:async x=>{x.hit(1)}},
+44:{atk:async x=>{await hopM(x.me,10,300);const P=up(x.mp(),20),T=x.tp();for(let i=0;i<3;i++){proj(P,T,{shape:'orb',size:9,col:i%2?'#ff3a5a':'#b06aff',dur:.3,trail:8,arc:-40+i*40});await sleep(90)}await sleep(200);vortex(T,{col:'#b06aff',r:50,life:.6});for(let i=0;i<3;i++){x.hit(1/3);await sleep(90)}},waza:async x=>{x.hit(1)}},
+45:{atk:async x=>{await mvTo(x,.8,220);const T=x.tp();for(let i=0;i<2;i++){burst(T,{col:'#8a8e98',n:10,shape:'rock',size:6,spd:220,grav:500});ring(x.tg(),{col:'#3fd0ff',r1:80,sy:.3,w:6});x.hit(1/2);shakeApp();await sleep(160)}await mvBack(x)},waza:async x=>{x.hit(1)}},
+46:{atk:async x=>{await hopM(x.me,14,300);const P=up(x.mp(),14),T=x.tp();for(let i=0;i<4;i++){proj(P,T,{shape:'orb',size:8,col:i%2?'#ffd23f':'#ff7a1a',dur:.28,trail:10,arc:-60+i*40});await sleep(70)}await sleep(200);burst(T,{col:'#ffd23f',n:16,spd:220});for(let i=0;i<2;i++){x.hit(1/2);await sleep(100)}},waza:async x=>{x.hit(1)}},
 41:{atk:async x=>{await mvTo(x,.85,170);const T=x.tp();for(const [a,c] of [[-.8,'#ff5a1a'],[.8,'#3fa9ff'],[0,'#b67bff']]){slash(T,{col:c,ang:a,len:110,w:10,bend:.3});x.hit(1/3);shakeApp();await sleep(110)}burst(T,{col:'#ffe14a',n:16,spd:220});await mvBack(x)},
    waza:async x=>{x.hit(1)}},
 };
@@ -873,7 +963,7 @@ function chorWaza(n){const c=window.CHOREO[n];return async x=>{
   const P=o=>{let p;switch(o.at){case'G':p=G;break;case'A':p=A;break;case'S':p=[T[0],CH*.05];break;case'C':p=[CW/2,CH*.4];break;default:p=T}return[p[0]+(o.dx||0)*CW*.5,p[1]+(o.dy||0)*CH*.4]};
   // レア度の上乗せ（★5は画面全体、★4は敵のまわりに大きく）
   const rr=x.from&&x.from.h?x.from.h.rar:3,el0=x.from&&x.from.h?x.from.h.el:'light';
-  if(rr>=3){const nm=rr>=5?'rare5':rr>=4?'rare4':'rare3',life=D*(rr>=5?1.15:1.05);addFx({life,draw(g,k){VFX.draw(nm,g,k,{x:T[0],y:T[1],s,W:CW,H:CH,col:EL[el0].c,el:el0,seed:5})}});
+  if(rr>=3){const nm=rr>=5?'rare5':rr>=4?'rare4':'rare3',life=D*(rr>=5?1.15:1.05);addFx({life,draw(g,k){VFX.draw(nm,g,k,{x:T[0],y:T[1],s,W:CW,H:CH,col:EL[el0].c,el:el0,seed:5})}});if(rr>=6)addFx({life:life*1.05,draw(g,k){VFX.draw('rare6',g,k,{x:T[0],y:T[1],s,W:CW,H:CH,seed:6})}});
     if(rr>=5){[.12,.35,.55,.75].forEach(t=>setTimeout(shakeApp,t*life*1000))}}
   c.fx.forEach((f,i)=>{const o=f[3];if(o.c)return;const [px,py]=P(o),src=o.from==='S'?[T[0]+CW*.25,-20]:A;
     setTimeout(()=>addFx({life:Math.max(.2,(f[2]-f[1])*D),draw(g,k){VFX.draw(f[0],g,k,{...o,x:px,y:py,x0:src[0],y0:src[1],s:s*(o.sc||1),W:CW,H:CH,seed:i*7+3})}}),f[1]*D*1000)});
@@ -1055,8 +1145,8 @@ const ENEMY_HP_MUL=3; // 敵の体力の倍率
 async function spawnWave(){
   const S=st.S,nw=NW(),boss=st.wave===nw-1,dq=Math.max(0,Math.min(1,(S.lv-3)/9)),m=(1+(S.lv-1)*.45)*(1+dq*.8),am=(1+(S.lv-1)*.25)*(1+dq*.45);
   const used=new Set(party.map(p=>p.h.num));
-  let pool=NEW.filter(h=>!h.ex&&!used.has(h.num)&&!BOSS_IDS.includes(h.num));if(S.el){const pe=pool.filter(h=>h.el===S.el);if(pe.length>=3&&Math.random()<.7)pool=pe}
-  let bossPool=NEW.filter(h=>!h.ex&&!used.has(h.num)&&BOSS_IDS.includes(h.num));if(S.el){const be=bossPool.filter(h=>h.el===S.el);if(be.length)bossPool=be}
+  let pool=NEW.filter(h=>!h.ex&&h.rar<6&&!used.has(h.num)&&!BOSS_IDS.includes(h.num));if(S.el){const pe=pool.filter(h=>h.el===S.el);if(pe.length>=3&&Math.random()<.7)pool=pe}
+  let bossPool=NEW.filter(h=>!h.ex&&h.rar<6&&!used.has(h.num)&&BOSS_IDS.includes(h.num));if(S.el){const be=bossPool.filter(h=>h.el===S.el);if(be.length)bossPool=be}
   const list=[];
   if(boss&&S.kind==='final'){
     const h=NEW.find(x=>x.num===S.boss);list.push({h:{...h,el:'fire'},boss:true,kourin:true,final:true,gauges:S.gauges,maxG:S.gauges,maxHp:85000,atk:950,maxCd:2});
@@ -1176,6 +1266,7 @@ async function waveClear(){
 }
 async function onTap(r,c){
   if(st.busy||st.over||st.paused||st.taps<=0)return;
+  if(TUT.on){const ok=TUT.cells==='any'||(Array.isArray(TUT.cells)&&TUT.cells.some(([y,x])=>y===r&&x===c));if(!ok)return}
   const b=board[r][c];if(!b)return;
   if(b.el==='jam'){toast('おじゃまプチ：となりのプチを消すとこわれる');return}
   if(b.lock){toast('ロック中：となりのプチを消すと外れる');return}
@@ -1223,7 +1314,7 @@ async function onTap(r,c){
   updateParty();updatePend();
   gravity();render();
   st.taps--;st.ti++;drawTaps();
-  if(make)toast(`${n}コ消し！${p.h.name}の技プチができた`);
+  if(make&&!TUT.on)toast(`${n}コ消し！${p.h.name}の技プチができた`);
   if(st.taps<=0){await sleep(250);await executeTurn()}
   st.busy=false;
 }
@@ -1312,6 +1403,70 @@ async function doSkill(p,mult=1){
 
 /* ---------- input ---------- */
 boardEl.addEventListener('pointerdown',ev=>{const d=ev.target.closest('.blk');if(d)onTap(+d.dataset.r,+d.dataset.c)});
+// ---------- チュートリアル ----------
+const TUT={on:false};
+function tutorialAsk(){overlay(`<h2>ようこそ！</h2><p style="text-align:center">はじめての方は、バトルの遊び方を<br>チュートリアルで覚えよう！</p><div class="menu"><button class="big" id="ty">チュートリアルをはじめる</button><button class="big sub2" id="tn">スキップ</button></div>`);
+  $('#ty').onclick=()=>{hideOverlay();startTutorial()};$('#tn').onclick=()=>{SAVE.tut=true;save();hideOverlay();home()}}
+function coachEl(){let c=$('#coach');if(!c){c=document.createElement('div');c.id='coach';c.innerHTML='<div class="hole"></div><div class="bub"><p></p><button>次へ ▶</button></div>';document.body.appendChild(c);
+    // 光っている枠の中だけ、下のプチに押した操作を渡す
+    c.addEventListener('pointerdown',ev=>{if(ev.target.closest('.bub'))return;ev.preventDefault();ev.stopPropagation();const r=TUT.pass;if(!r)return;const x=ev.clientX,y=ev.clientY;if(x<r.left||x>r.left+r.width||y<r.top||y>r.top+r.height)return;c.style.pointerEvents='none';const el=document.elementFromPoint(x,y);c.style.pointerEvents='';const d=el&&el.closest('.blk');if(d)d.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:x,clientY:y}))},true)}
+  return c}
+function coachBlock(){const c=coachEl();c.style.display='block';c.querySelector('.hole').style.display='none';c.querySelector('.bub').style.display='none';TUT.pass=null}
+function coach(sel,text,{btn=true,pad=6,rect=null,pass=null}={}){
+  const c=coachEl();c.querySelector('.bub').style.display='';
+  const hole=c.querySelector('.hole'),bub=c.querySelector('.bub'),bt=bub.querySelector('button');
+  let r=rect;if(!r&&sel){const el=typeof sel==='string'?$(sel):sel;if(el)r=el.getBoundingClientRect()}
+  c.style.display='block';bub.querySelector('p').innerHTML=text;bt.style.display=btn?'block':'none';TUT.pass=pass?(r?{left:r.left-pad,top:r.top-pad,width:r.width+pad*2,height:r.height+pad*2}:null):null;TUT.cells=pass;
+  if(r){hole.style.display='block';hole.style.left=(r.left-pad)+'px';hole.style.top=(r.top-pad)+'px';hole.style.width=(r.width+pad*2)+'px';hole.style.height=(r.height+pad*2)+'px';
+    const below=r.top+r.height/2<innerHeight/2;bub.style.top=below?Math.min(innerHeight-170,r.bottom+pad+12)+'px':'';bub.style.bottom=below?'':Math.min(innerHeight-170,innerHeight-r.top+pad+12)+'px'}
+  else{hole.style.display='none';bub.style.top='40%';bub.style.bottom=''}
+  return new Promise(res=>{bt.onclick=()=>res()})}
+function coachHide(){const c=$('#coach');if(c)c.style.display='none';TUT.pass=null;TUT.cells=null}
+const until=(f,ms=150)=>new Promise(res=>{const t=setInterval(()=>{if(!TUT.on||f()){clearInterval(t);res()}},ms)});
+function cellsRect(cells){let L=1e9,T=1e9,Rr=-1e9,B=-1e9;cells.forEach(([y,x])=>{const o=board[y][x];const d=o&&divs.get(o.id);if(!d)return;const r=d.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom)});return{left:L,top:T,width:Rr-L,height:B-T,right:Rr,bottom:B}}
+async function startTutorial(){
+  if(TUT.on)return;TUT.on=true;const wasAuto=autoOn;autoOn=false;drawAuto();
+  hideOverlay();const base=['homura','shizuku','kodama','hikari'].map(id=>ROSTER.find(x=>x.id===id)).filter(Boolean);TUT.on=true;startBattle(0,base);coachBlock();await sleep(1600);
+  try{
+    await coach('#battle','ようこそ！ここが<b>バトル画面</b>。<br>左が敵、右があなたのパーティだよ');
+    await coach('#board','下の<b>プチ</b>をタップすると、つながった同じ色のプチがまとめて消えるよ');
+    await coach('#whoturn','4回のタップは<b>1回ずつキャラのターン</b>。<br>消したプチの数だけ、そのターンのキャラの攻撃がたまる（色は関係なし！）');
+    // 6コ以上のつながりを用意
+    const e0=st.els[0],e1=st.els[1]||st.els[0];for(let c=0;c<COLS;c++){board[ROWS-1][c].el=e0;board[ROWS-1][c].waza=false;board[ROWS-1][c].lock=false;delete board[ROWS-1][c].bomb;if(board[ROWS-2][c].el===e0)board[ROWS-2][c].el=e1}
+    document.querySelectorAll('#board .blk').forEach(d=>{d._k=null;const o=board[+d.dataset.r][+d.dataset.c];if(o)paint(d,o)});
+    const g6=[];for(let c=0;c<COLS;c++)g6.push([ROWS-1,c]);
+    coach(null,`同じ色のプチを<b>6コ以上</b>つなげて消すと<b>技プチ</b>ができる！<br>光っているところをタップしてみよう`,{btn:false,rect:cellsRect(g6),pass:g6});
+    await until(()=>st.busy);coachBlock();await until(()=>board.some(row=>row.some(o=>o&&o.waza))&&!st.busy);
+    const wz=[];board.forEach((row,y)=>row.forEach((o,x)=>{if(o&&o.waza)wz.push([y,x])}));
+    coach(null,'できた！これが<b>技プチ</b>（作ったキャラの顔つき）。<br>タップすると周りを巻き込んで爆発し、作ったキャラが<b>必殺技</b>を出すよ。タップしてみよう',{btn:false,rect:cellsRect(wz.slice(0,1)),pass:wz.slice(0,1)});
+    await until(()=>st.busy);coachBlock();await until(()=>party.some(p=>p.q.wz>0)&&!st.busy);
+    while(st.taps>0){coach('#board',`いいね！あと<b>${st.taps}回</b>、好きなプチをタップしてターンを終えよう`,{btn:false,pass:'any'});const t0=st.taps;await until(()=>st.busy||st.taps<t0);coachBlock();await until(()=>!st.busy||st.taps<=0)}
+    coachBlock();
+    await until(()=>!st.busy&&st.taps>0&&!st.over,300);
+    if(!st.over){
+      await coach(null,'ターンの終わりに、まず全員が通常攻撃、そのあと技プチを割ったキャラが必殺技！<br>敵の<b>数字</b>は攻撃してくるまでのターン数。赤い<b>！</b>は敵の技の合図だよ',{rect:(()=>{const rs=foes.filter(e=>e.hp>0).map(e=>e.dom.getBoundingClientRect());if(!rs.length)return null;const L=Math.min(...rs.map(r=>r.left)),T=Math.min(...rs.map(r=>r.top)),R2=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));return{left:L,top:T,width:R2-L,height:B-T,right:R2,bottom:B}})()});
+      await coach('#autoBtn','<b>AUTO</b>を押すと、自動でタップしてくれるよ');
+      await coach(null,'チュートリアルはここまで！<br>このバトルは練習なのでここで終わり。ステージを進めてコインを集め、<b>ガチャ</b>で仲間を増やそう。<br>（ホームの「チュートリアル」からいつでも見返せるよ）');
+    }
+    st.over=true;st.quit=true;
+  }catch(e){}
+  coachHide();TUT.on=false;SAVE.tut=true;save();autoOn=wasAuto;drawAuto();home();toast('チュートリアル完了！');
+}
+// ---------- オートプレイ ----------
+// 技プチを含むつながり＞ボム＞6コ以上（技プチができる）＞いちばん大きいつながり の順にえらんで自動でタップ
+function autoPick(){
+  const seen=new Set();let best=null,bs=-1;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const b=board[r]&&board[r][c];if(!b||seen.has(r*COLS+c))continue;const gp=group(r,c);if(!gp.length)continue;gp.forEach(([y,x])=>seen.add(y*COLS+x));
+    const n=gp.length,wz=gp.filter(([y,x])=>board[y][x].waza).length,bomb=gp.some(([y,x])=>board[y][x].bomb);
+    const sc=(wz?1000+wz*100:0)+(bomb?300:0)+(n>=6?500:0)+n*3+gp.reduce((s,[y])=>s+y,0)/n*.1;
+    if(sc>bs){bs=sc;best=gp.find(([y,x])=>!board[y][x].waza)||gp[0]}}
+  return best;
+}
+let autoOn=false;try{autoOn=localStorage.getItem('pochi_auto')==='1'}catch(e){}
+function drawAuto(){const b=$('#autoBtn');if(b)b.classList.toggle('on',autoOn)}
+$('#autoBtn').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem('pochi_auto',autoOn?'1':'0')}catch(e){}drawAuto();toast(autoOn?'オートプレイ ON':'オートプレイ OFF')};
+drawAuto();
+setInterval(()=>{if(!autoOn||TUT.on||st.over||st.busy||st.paused||st.taps<=0)return;if(!$('#ov').classList.contains('hide'))return;const m=autoPick();if(m)onTap(m[0],m[1])},450);
 let hlSet=[];
 function clearHL(){hlSet.forEach(d=>d.classList.remove('hl'));hlSet=[]}
 boardEl.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse')return;clearHL();if(st.busy)return;const d=ev.target.closest('.blk');if(!d)return;const r=+d.dataset.r,c=+d.dataset.c;if(!board[r][c])return;group(r,c).forEach(([y,x])=>{const o=board[y][x],dd=o&&divs.get(o.id);if(dd){dd.classList.add('hl');hlSet.push(dd)}})});
@@ -1364,7 +1519,13 @@ function partyScreen(back){
 function svgURL(svg){return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}
 function shadeHex(h){const n=parseInt(h.slice(1),16);return`rgb(${(n>>16)*.45|0},${((n>>8)&255)*.45|0},${(n&255)*.45|0})`}
 
-function pickup(){const f=NEW.filter(h=>h.rar===5&&!h.ex);return f[Math.floor(Date.now()/864e5)%f.length]}
+function pickup(){const i=Math.max(0,Math.min(BANNERS.length-1,SAVE.bn||0));return NEW.find(h=>h.num===BANNERS[i])}
+const gPool=r=>NEW.filter(h=>h.rar===r&&!h.ex);
+function rollRar(R){const x=Math.random();let acc=0;const ks=Object.keys(R).map(Number).sort((a,b)=>b-a);for(const k of ks){acc+=R[k];if(x<acc)return k}return ks[ks.length-1]}
+function rollOf(R){const r=rollRar(R),pu=pickup();if(r===6){if(Math.random()<GACHA.puShare)return pu;return pick(gPool(6).filter(h=>h!==pu))}return pick(gPool(r))}
+// 1体ごとの確率（％）
+function rateOf(h,R){const r=h.rar,p=R[r]||0;if(!p)return 0;if(r===6){const pu=pickup();return h===pu?p*GACHA.puShare:p*(1-GACHA.puShare)/(gPool(6).length-1)}return p/gPool(r).length}
+const pct=v=>{const x=v*100;return x>=1?x.toFixed(2).replace(/\.?0+$/,''):x>=.1?x.toFixed(3).replace(/0+$/,''):x.toFixed(4).replace(/0+$/,'')};
 function storyNext(){const i=STAGES.findIndex((S,i)=>S.kind==='story'&&!SAVE.clear[i]);return i<0?null:i}
 function kourinOpen(){return STAGES.map((S,i)=>[S,i]).filter(([S])=>(S.kind==='kourin'||S.kind==='final')&&SAVE.clear[S.unlock])}
 function hdSrc(h){return h.num?(AO(h.num)?`hd/c${pad(h.num)}.webp`:renderBody(h.num)):svgURL(face(h,true,0))}
@@ -1379,13 +1540,13 @@ function home(){
    <div class="hgrid">
     <button class="tile t-story" id="m1"><span class="tt">ストーリー</span><span class="ts">${nx==null?'全ステージクリア！':`次：${STAGES[nx].name}`}</span><i class="shine"></i></button>
     <button class="tile t-kourin" id="mk">${kb?`<img src="${hdSrc(kb)}" alt="">`:''}<span class="tt">降臨クエスト</span><span class="ts">${ko.length?`${ko.length}体の強敵が降臨中！`:'ストーリーを進めると出現'}</span>${ko.length?'<span class="badge">開催中</span>':''}<i class="shine"></i></button>
-    <button class="tile t-gacha" id="m2"><img src="${hdSrc(pu)}" alt=""><span class="tt">ガチャ</span><span class="ts">★5ピックアップ<br>${pu.name}</span><span class="badge">UP</span><i class="shine"></i></button>
+    <button class="tile t-gacha" id="m2"><img src="${hdSrc(pu)}" alt=""><span class="tt">ガチャ</span><span class="ts">★6神話ピックアップ<br>${pu.name}</span><span class="badge">UP</span><i class="shine"></i></button>
     <button class="tile t-party" id="m3"><span class="tt">パーティ</span><span class="ts">${lineup.length}体</span></button>
     <button class="tile t-how" id="m4"><span class="tt">あそびかた</span></button>
    </div>
-   <div class="hset"><button id="m5">見た目：${SAVE.art?'イラスト':'図形'}</button><button id="m6">${ACCOUNT==='dev'?'通常アカウントにもどす':'開発者アカウントへ'}</button></div></div>`,'home');
+   <div class="hset"><button id="m7">データ連携</button><button id="m8">チュートリアル</button><button id="m5">見た目：${SAVE.art?'イラスト':'図形'}</button><button id="m6">${ACCOUNT==='dev'?'通常アカウントにもどす':'開発者アカウントへ'}</button></div></div>`,'home');
   $('#m1').onclick=()=>stageSelect('story');$('#mk').onclick=()=>stageSelect('kourin');$('#m2').onclick=gachaScreen;$('#m3').onclick=()=>partyScreen(home);$('#m4').onclick=howTo;
-  $('#m5').onclick=()=>{SAVE.art=!SAVE.art;save();home()};
+  $('#m5').onclick=()=>{SAVE.art=!SAVE.art;save();home()};$('#m7').onclick=syncScreen;$('#m8').onclick=()=>startTutorial();
   $('#m6').onclick=()=>{if(ACCOUNT==='dev'){setAccount('main');toast('通常アカウントにもどしました');home()}else{setAccount('dev');toast('開発者アカウントに切りかえました（全キャラ・全ステージ解放）');home()}};
 }
 function howTo(){
@@ -1397,8 +1558,8 @@ function howTo(){
    <li>敵は<b>技</b>を使ってくる。敵の数字が赤く「！」になったら、次は技がくる合図</li>
    <li>おじゃまプチ（灰色）・ロック（いばら）は、となりのプチを消すとこわれる／外れる。<b>ボム</b>は数字が0になる前に消そう</li>
    <li><b>降臨クエスト</b>：ストーリーを進めると強敵が降臨。ボスはHPゲージが何本もある。初クリアでそのキャラが仲間になる！</li>
-   <li>ガチャで同じキャラがまた出ると<b>レベルアップ</b>（最大Lv10、1つ上がるごとにHPと攻撃が8%アップ）。レベルはパーティ編成で見られる</li>
-   <li>ターンの終わりは、まず全員が通常攻撃。そのあと技プチを割ったキャラがまとめて必殺技を出す</li>
+   <li>ガチャで同じキャラがまた出ると<b>レベルアップ</b>（最大Lv10、1つ上がるごとにHPと攻撃が8%アップ）。レベルはパーティ編成で見られる</li><li>レベル最大のキャラがかぶると<b>確定ゲージ</b>がたまる（★3:+1・★4:+2・★5:+3）。50で★4以上確定、100で★5以上確定、300で★6確定のガチャが引ける</li>
+   <li>ターンの終わりは、まず全員が通常攻撃。そのあと技プチを割ったキャラがまとめて必殺技を出す</li><li>バトル画面左上の<b>AUTO</b>を押すとオートプレイ。技プチ→ボム→6コ以上→大きいつながりの順に自動でタップする（もう一度押すと止まる）</li>
   </ul><div class="chart"><span>相性：▲火 → ♣木 → ●水 → ▲火</span><span>★光 ⇄ ◆闇</span></div><button class="big" id="go">もどる</button>`);
   $('#go').onclick=home;
 }
@@ -1416,30 +1577,43 @@ function stageSelect(tab){
 }
 const NWs=S=>S.waves||3;
 // ---------- ガチャ ----------
-function rollOne(){const r=Math.random(),R=GACHA.rate;const rar=r<R[5]?5:r<R[5]+R[4]?4:3;if(rar===5&&Math.random()<.5)return pickup();return pick(NEW.filter(h=>h.rar===rar&&!h.ex))}
+function rollOne(){return rollOf(GACHA.rate)}
 function gachaScreen(){
-  const pu=pickup();
+  const pu=pickup(),gg=SAVE.gg||0,R=GACHA.rate;
+  const tabs=BANNERS.map((n,i)=>{const b=NEW.find(x=>x.num===n);return`<button class="gtab${b===pu?' on':''}" data-i="${i}" style="--hc:${EL[b.el].c}"><img src="icons/c${pad(n)}.webp" alt=""><span>${b.name}</span></button>`}).join('');
+  const rows=(R,lab)=>{const L=[];[6,5,4,3].forEach(r=>{if(!R[r])return;const hs=[...gPool(r)].sort((a,b)=>rateOf(b,R)-rateOf(a,R));L.push(`<tr class="rh"><th colspan="2">${rarHTML(r)} 合計 ${pct(R[r])}%</th></tr>`+hs.map(h=>`<tr${h===pu?' class="pu"':''}><td>${EL[h.el].s}${h.name}${h===pu?' <b>UP</b>':''}</td><td>${pct(rateOf(h,R))}%</td></tr>`).join(''))});return`<details class="grate"><summary>${lab} の提供割合</summary><table>${L.join('')}</table></details>`};
+  const tk=GACHA.tickets.map(t=>`<button class="gtk ${t.id}" data-t="${t.id}"${gg<t.need?' disabled':''}><b>${t.name}</b><small>ゲージ ${t.need}</small></button>`).join('');
   const p=screen(`<h2>ガチャ</h2><div>${coinsHTML()}</div>
-  <div class="gban" style="--hc:${EL[pu.el].c}"><i class="gr1"></i><img src="${hdSrc(pu)}" alt=""><div class="gbt"><span class="up">★5 ピックアップ</span><b>${pu.title}<br>${pu.name}</b><small>必殺技「${pu.skill}」</small></div></div>
-  <p class="sub" style="margin-top:8px">★5 ${GACHA.rate[5]*100}%（うち半分はピックアップ）・★4 ${GACHA.rate[4]*100}%・★3 ${GACHA.rate[3]*100}%<br>10回ガチャは★4以上が1体以上出る／同じキャラが出るとレベルアップ（最大Lv10、それ以上はコインに変わる）</p>
-  <div class="gbtn"><button class="big" id="g1"${SAVE.coins<GACHA.one?' disabled':''}>1回<small>${GACHA.one}コイン</small></button><button class="big g10" id="g10"${SAVE.coins<GACHA.ten?' disabled':''}>10回<small>${GACHA.ten}コイン</small></button></div><button class="big sub2" id="bk">もどる</button>`);
+  <div class="gtabs">${tabs}</div>
+  <div class="gban r6b" style="--hc:${EL[pu.el].c}"><i class="gr1"></i><img src="${hdSrc(pu)}" alt=""><div class="gbt"><span class="up">★6 神話ピックアップ</span><b>${pu.title}<br>${pu.name}</b><small>必殺技「${pu.skill}」<br>${rarHTML(6)}</small></div></div>
+  <p class="sub" style="margin-top:8px">${rarHTML(6)} ${pct(R[6])}%（うち${pu.name} ${pct(rateOf(pu,R))}%）・★5 ${pct(R[5])}%・★4 ${pct(R[4])}%・★3 ${pct(R[3])}%<br>10回ガチャは最後の1体が★4以上確定／レベル最大のキャラがかぶると<b>確定ゲージ</b>がたまる（★3:+1・★4:+2・★5:+3・★6:+10）</p>
+  <div class="gbtn"><button class="big" id="g1"${SAVE.coins<GACHA.one?' disabled':''}>1回<small>${GACHA.one}コイン</small></button><button class="big g10" id="g10"${SAVE.coins<GACHA.ten?' disabled':''}>10回<small>${GACHA.ten}コイン</small></button></div>
+  <div class="ggau"><div class="ggt">確定ゲージ <b>${gg}</b></div><div class="ggbar"><i style="width:${Math.min(100,gg/300*100)}%"></i>${[50,100,300].map(v=>`<em style="left:${v/300*100}%"${gg>=v?' class="ok"':''}>${v}</em>`).join('')}</div><div class="gtks">${tk}</div></div>
+  ${rows(R,'通常ガチャ')}${GACHA.tickets.map(t=>rows(t.rate,t.name)).join('')}
+  <button class="big sub2" id="bk">もどる</button>`);
+  p.querySelectorAll('.gtab').forEach(b=>b.onclick=()=>{SAVE.bn=+b.dataset.i;save();gachaScreen()});
+  p.querySelectorAll('.gtk').forEach(b=>b.onclick=()=>pull(1,b.dataset.t));
   $('#g1').onclick=()=>pull(1);$('#g10').onclick=()=>pull(10);$('#bk').onclick=home;
 }
-async function pull(n){
-  const cost=n===10?GACHA.ten:GACHA.one;if(SAVE.coins<cost)return;
-  SAVE.coins-=cost;
-  const res=[];for(let i=0;i<n;i++)res.push(rollOne());
-  if(n===10&&!res.some(h=>h.rar>=4))res[9]=pick(NEW.filter(h=>h.rar===4));
-  const out=res.map(h=>{const had=SAVE.own[h.id]||0;let tag='NEW';if(had){if(had<LV_MAX){tag=`Lv${had}→Lv${had+1}`}else{tag=`Lv最大 +${GACHA.dupCoin[h.rar]}コイン`;SAVE.coins+=GACHA.dupCoin[h.rar]}}SAVE.own[h.id]=Math.min(LV_MAX,had+1);return{h,tag}});
-  save();
+async function pull(n,tk){
+  const T=tk&&GACHA.tickets.find(t=>t.id===tk);let cost=0;
+  if(T){if((SAVE.gg||0)<T.need)return;SAVE.gg-=T.need}
+  else{cost=n===10?GACHA.ten:GACHA.one;if(SAVE.coins<cost)return;SAVE.coins-=cost}
+  const res=[];
+  if(T)res.push(rollOf(T.rate));
+  else{for(let i=0;i<n;i++)res.push(rollOne());if(n===10&&!res.some(h=>h.rar>=4))res[9]=rollOf(GACHA.tickets[0].rate)}
+  let add=0;
+  const out=res.map(h=>{const had=SAVE.own[h.id]||0;let tag='NEW';if(had){if(had<LV_MAX){tag=`Lv${had}→Lv${had+1}`}else{const v=GACHA.gauge[h.rar]||1;add+=v;tag=`Lv最大 ゲージ+${v}`}}SAVE.own[h.id]=Math.min(LV_MAX,had+1);return{h,tag}});
+  SAVE.gg=(SAVE.gg||0)+add;save();
   await gachaShow(out);
-  const col={5:'#d8a000',4:'#7a3ccf',3:'#2a6ab8'};
-  screen(`<h2>ガチャ結果</h2><div>${coinsHTML()}</div><div class="gres${n===1?' one':''}">${out.map(({h,tag},i)=>`<div class="gc r${h.rar}" style="--rc:${col[h.rar]};animation-delay:${i*.06}s"><span class="tg">${tag}</span>${bodyHTML(h)}${rarHTML(h.rar)} ${lvHTML(h)}<br>${EL[h.el].s}${h.name}</div>`).join('')}</div>
-  <div class="menu"><button class="big" id="again">もう一度 ${n}回（${cost}コイン）</button><button class="big sub2" id="bk">もどる</button></div>`);
-  $('#again').disabled=SAVE.coins<cost;$('#again').onclick=()=>pull(n);$('#bk').onclick=gachaScreen;
+  const col={6:'#ff5ac8',5:'#d8a000',4:'#7a3ccf',3:'#2a6ab8'};
+  screen(`<h2>ガチャ結果</h2><div>${coinsHTML()}</div>${T?`<p class="sub" style="text-align:center">${T.name}ガチャ</p>`:''}<div class="gres${res.length===1?' one':''}">${out.map(({h,tag},i)=>`<div class="gc r${h.rar}" style="--rc:${col[h.rar]};animation-delay:${i*.06}s"><span class="tg">${tag}</span>${bodyHTML(h)}${rarHTML(h.rar)} ${lvHTML(h)}<br>${EL[h.el].s}${h.name}</div>`).join('')}</div>
+  <p class="sub" style="text-align:center">確定ゲージ <b>${SAVE.gg}</b>${add?`（+${add}）`:''}</p>
+  <div class="menu">${T?'':`<button class="big" id="again">もう一度 ${n}回（${cost}コイン）</button>`}<button class="big sub2" id="bk">もどる</button></div>`);
+  if($('#again')){$('#again').disabled=SAVE.coins<cost;$('#again').onclick=()=>pull(n)}$('#bk').onclick=gachaScreen;
 }
 async function gachaShow(out){
-  const top=Math.max(...out.map(o=>o.h.rar)),C={3:'#4aa8ff',4:'#b67bff',5:'#ffd23f'};
+  const top=Math.max(...out.map(o=>o.h.rar)),C={3:'#4aa8ff',4:'#b67bff',5:'#ffd23f',6:'#ff5ac8'};
   let skip=false;const w=ms=>skip?Promise.resolve():sleep(ms);
   const g=document.createElement('div');g.className='gsh';
   g.innerHTML=`<div class="gsky"></div><div class="gstars"></div><div class="gcirc" id="gc1"><i></i><i></i><i></i><b></b></div><div class="gpil" id="gpl"></div><div class="gorb2" id="gob"></div><div class="gmsg" id="gmg"></div><div class="gflash" id="gfl"></div><div class="gcards" id="gcd"></div><div class="gcut" id="gct"></div><button class="gskip" id="gsk">スキップ ▶▶</button>`;
@@ -1449,6 +1623,7 @@ async function gachaShow(out){
   g.classList.add('p2');await w(900);
   if(top>=4){set(C[4]);g.classList.add('up1');msg('!?');shk(g);await w(900)}
   if(top>=5){set(C[5]);g.classList.add('up2');msg('伝説の気配…!!');shk(g);await w(1300)}
+  if(top>=6){set(C[6]);g.classList.add('up3');msg('神話の扉が、開く――');shk(g);await w(600);shk(g);await w(1500)}
   g.classList.add('p3');await w(500);
   const cd=g.querySelector('#gcd');cd.classList.toggle('one',out.length===1);
   cd.innerHTML=out.map(({h},i)=>`<div class="gk r${h.rar}" style="--rc:${C[h.rar]};--i:${i}"><div class="gkin"><div class="gkb"></div><div class="gkf">${iconHTML(h)}<span>${'★'.repeat(h.rar)}</span></div></div></div>`).join('');
@@ -1456,7 +1631,7 @@ async function gachaShow(out){
   const ks=[...cd.querySelectorAll('.gk')];
   for(let i=0;i<out.length;i++){
     const {h,tag}=out[i];ks[i].classList.add('flip');
-    if(!skip&&h.rar>=5)await cutIn(h,tag,5);
+    if(!skip&&h.rar>=5)await cutIn(h,tag,h.rar>=6?6:5);
     else if(!skip&&h.rar===4&&out.length===1)await cutIn(h,tag,4);
     else await w(h.rar>=4?260:140);
   }
@@ -1465,7 +1640,7 @@ async function gachaShow(out){
     const c=g.querySelector('#gct');c.style.setProperty('--hc',EL[h.el].c);
     c.innerHTML=`<div class="cr"></div><img src="${hdSrc(h)}" alt=""><div class="cn"><span class="cs">${'★'.repeat(h.rar)}</span><small>${h.title}</small><b>${h.name}</b><em>「${h.line}」</em><span class="ctag">${tag}</span></div>`;
     c.className='gcut on r'+r;
-    await new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;res()};c.onclick=fin;setTimeout(fin,r>=5?2600:1600)});
+    await new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;res()};c.onclick=fin;setTimeout(fin,r>=6?3600:r>=5?2600:1600)});
     c.className='gcut';await sleep(150);
   }
 }
@@ -1491,14 +1666,14 @@ $('#pauseBtn').onclick=()=>{
   $('#quit').onclick=()=>{st.over=true;st.quit=true;st.paused=false;home()};
 };
 function gameOver(){
-  if(st.quit)return;st.over=true;updateHeader();
+  if(st.quit||TUT.on)return;st.over=true;updateHeader();
   const c=st.won*10;SAVE.coins+=c;save();
   overlay(`<h2>ゲームオーバー</h2><p style="text-align:center">${st.S.name}・${st.wave===NW()-1?'BOSS':'BATTLE '+(st.wave+1)} でやられてしまった…<br>勝ったバトル ${st.won} 回分のコイン <b style="color:#ffe14a">+${c}</b></p><div class="menu"><button class="big" id="go">もう一度</button><button class="big sub2" id="ed">ホームへ</button></div>`);
   $('#go').onclick=()=>{hideOverlay();startBattle(st.si,party.map(p=>ROSTER.find(h=>h.id===p.h.id)))};
   $('#ed').onclick=home;
 }
 function stageClear(){
-  if(st.quit)return;st.over=true;
+  if(st.quit||TUT.on)return;st.over=true;
   const S=st.S,first=!SAVE.clear[st.si],c=S.reward+(first?S.first:0);
   SAVE.coins+=c;SAVE.clear[st.si]=true;
   let drop='';const lucky=S.dropRate?Math.random()<S.dropRate:first;if(S.drop&&S.dropRate&&!lucky){const h=ROSTER.find(x=>x.id===S.drop);drop=`<div class="dropc miss" style="--hc:${EL[h.el].c}"><b>${h.name}は現れなかった…（約10回に1回の確率で仲間に）</b></div>`}if(S.drop&&lucky){const h=ROSTER.find(x=>x.id===S.drop),had=SAVE.own[h.id]||0;SAVE.own[h.id]=Math.min(LV_MAX,had+1);drop=`<div class="dropc" style="--hc:${EL[h.el].c}"><img src="${hdSrc(h)}" alt=""><b>${had?`${h.name} Lv${Math.min(LV_MAX,had+1)}にアップ！`:`${h.name} が仲間になった！`}</b></div>`}
@@ -1510,8 +1685,8 @@ function stageClear(){
   $('#sl').onclick=()=>stageSelect(S.kind);$('#gc').onclick=gachaScreen;$('#hm').onclick=home;
 }
 newGame(savedParty());st.over=true;
-home();
-window.__dbg={stageClear:()=>stageClear(),stages:()=>STAGES,roster:()=>ROSTER,setH:(p,n)=>{const h=ROSTER.find(x=>x.num===n);p.h={...h,hp:p.h.hp,atk:p.h.atk,el:p.h.el}},board:()=>board,divs,paint,st:()=>st,party:()=>party,foes:()=>foes,FXD,ctx,runFx,doSkill,setPose,attack,executeTurn,spawnWave,enemyAct,waveClear,enemyPhase,gachaShow};
+home();setTimeout(()=>{BOOT=false;if(ACCOUNT==='main'&&!SAVE.tut)tutorialAsk()},300);
+window.__dbg={rollOne,rollOf,GACHA,stageClear:()=>stageClear(),stages:()=>STAGES,roster:()=>ROSTER,setH:(p,n)=>{const h=ROSTER.find(x=>x.num===n);p.h={...h,hp:p.h.hp,atk:p.h.atk,el:p.h.el}},board:()=>board,divs,paint,st:()=>st,party:()=>party,foes:()=>foes,FXD,ctx,runFx,doSkill,setPose,attack,executeTurn,spawnWave,enemyAct,waveClear,enemyPhase,gachaShow};
 }
 </script>
 </body>

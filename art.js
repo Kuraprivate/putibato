@@ -5,7 +5,7 @@ const cl = u => Math.max(0, Math.min(1, u)), seg = (p, a, b) => cl((p - a) / (b 
 const ease = k => 1 - (1 - k) * (1 - k), easeIn = k => k * k, back = k => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
 const pad = n => String(n).padStart(2, '0');
 const FLY = new Set([1, 3, 6, 8, 12, 16, 18, 19, 27, 29, 31, 36, 38, 40]);
-const FACEC={1:[0.624,0.381,0.586],2:[0.466,0.321,0.542],3:[0.506,0.17,0.84],4:[0.441,0.2,0.5],5:[0.753,0.199,0.523],6:[0.426,0.218,0.535],7:[0.644,0.549,0.447],8:[0.465,0.17,0.388],9:[0.473,0.196,0.384],10:[0.504,0.188,0.397],11:[0.5,0.38,0.75],12:[0.42,0.158,0.45],13:[0.38,0.3,0.65],14:[0.495,0.4,0.836],15:[0.43,0.15,0.4],16:[0.5,0.133,0.5],17:[0.481,0.42,0.865],18:[0.45,0.5,0.8],19:[0.5,0.13,0.383],20:[0.5,0.2,0.5],21:[0.84,0.19,0.34],22:[0.5,0.15,0.45],23:[0.465,0.17,0.428],24:[0.427,0.18,0.411],25:[0.5,0.5,0.72],26:[0.511,0.162,0.418],27:[0.508,0.157,0.444],28:[0.45,0.154,0.378],29:[0.68,0.3,0.4],30:[0.565,0.157,0.348],31:[0.512,0.23,0.354],32:[0.549,0.14,0.37],33:[0.506,0.388,0.736],34:[0.462,0.128,0.331],35:[0.557,0.15,0.393],36:[0.406,0.25,0.361],37:[0.599,0.13,0.387],38:[0.328,0.202,0.361],39:[0.397,0.217,0.447],40:[0.484,0.28,0.434],41:[0.507,0.167,0.2]};
+const FACEC={47:[0.534,0.19,0.15],48:[0.46,0.29,0.18],49:[0.47,0.135,0.13],50:[0.585,0.14,0.17],51:[0.344,0.19,0.18],42:[0.86,0.25,0.2],43:[0.47,0.235,0.13],44:[0.455,0.15,0.17],45:[0.47,0.175,0.17],46:[0.515,0.245,0.17],1:[0.624,0.381,0.586],2:[0.466,0.321,0.542],3:[0.506,0.17,0.84],4:[0.441,0.2,0.5],5:[0.753,0.199,0.523],6:[0.426,0.218,0.535],7:[0.644,0.549,0.447],8:[0.465,0.17,0.388],9:[0.473,0.196,0.384],10:[0.504,0.188,0.397],11:[0.5,0.38,0.75],12:[0.42,0.158,0.45],13:[0.38,0.3,0.65],14:[0.495,0.4,0.836],15:[0.43,0.15,0.4],16:[0.5,0.133,0.5],17:[0.481,0.42,0.865],18:[0.45,0.5,0.8],19:[0.5,0.13,0.383],20:[0.5,0.2,0.5],21:[0.84,0.19,0.34],22:[0.5,0.15,0.45],23:[0.465,0.17,0.428],24:[0.427,0.18,0.411],25:[0.5,0.5,0.72],26:[0.511,0.162,0.418],27:[0.508,0.157,0.444],28:[0.45,0.154,0.378],29:[0.68,0.3,0.4],30:[0.565,0.157,0.348],31:[0.512,0.23,0.354],32:[0.549,0.14,0.37],33:[0.506,0.388,0.736],34:[0.462,0.128,0.331],35:[0.557,0.15,0.393],36:[0.406,0.25,0.361],37:[0.599,0.13,0.387],38:[0.328,0.202,0.361],39:[0.397,0.217,0.447],40:[0.484,0.28,0.434],41:[0.507,0.167,0.2]};
 const ART = {}, HD = {};
 function tintOf(img, col) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); return c; }
 // ---- パーツ分けしたキャラ（武器を別パーツにして振る） ----
@@ -23,6 +23,16 @@ function setSkin(a, im, col) { a.skin = im; a.sW = tintOf(im, '#ffffff'); a.sR =
 // ---- 骨（ボーン）：絵を切らずに、その部分の網だけを回して動かす ----
 // p=根元、e=先端、r=影響する太さ、k=種類（wing:翼 arm:腕・武器 raise:かかげる手 head:頭 sway:しっぽ・鎖など）、a=大きさ
 const BONES = {
+  47: [{ p: [180, 150], e: [60, 60], r: 60, k: 'arm', a: .5 }, { p: [260, 160], e: [420, 250], r: 50, k: 'raise' }, { p: [230, 280], e: [120, 360], r: 90, k: 'sway' }],
+  48: [{ p: [160, 170], e: [70, 330], r: 90, k: 'arm', a: .5 }, { p: [360, 170], e: [440, 340], r: 80, k: 'raise' }, { p: [280, 90], e: [300, 5], r: 70, k: 'head' }],
+  49: [{ p: [150, 170], e: [70, 40], r: 60, k: 'arm', a: .5 }, { p: [300, 120], e: [380, 80], r: 50, k: 'raise' }, { p: [240, 330], e: [240, 500], r: 110, k: 'sway' }],
+  50: [{ p: [240, 110], e: [270, 30], r: 55, k: 'head' }, { p: [130, 140], e: [60, 230], r: 70, k: 'arm', a: .5 }, { p: [330, 150], e: [390, 230], r: 60, k: 'raise' }],
+  51: [{ p: [120, 180], e: [20, 300], r: 90, k: 'wing' }, { p: [290, 150], e: [390, 250], r: 90, k: 'wing' }, { p: [140, 140], e: [80, 80], r: 50, k: 'head' }, { p: [230, 420], e: [140, 560], r: 100, k: 'sway' }],
+  42: [{ p: [280, 140], e: [70, 40], r: 110, k: 'wing' }, { p: [430, 170], e: [530, 95], r: 60, k: 'head' }, { p: [250, 220], e: [60, 260], r: 90, k: 'sway' }],
+  43: [{ p: [260, 120], e: [70, 50], r: 110, k: 'wing' }, { p: [350, 120], e: [560, 60], r: 110, k: 'wing' }, { p: [270, 170], e: [30, 320], r: 50, k: 'arm', a: .5 }],
+  44: [{ p: [150, 170], e: [90, 50], r: 55, k: 'arm', a: .6 }, { p: [330, 160], e: [430, 195], r: 55, k: 'raise' }, { p: [260, 330], e: [250, 540], r: 110, k: 'sway' }],
+  45: [{ p: [180, 140], e: [110, 330], r: 75, k: 'arm', a: .5 }, { p: [360, 140], e: [460, 320], r: 75, k: 'raise' }, { p: [270, 120], e: [270, 55], r: 40, k: 'head' }],
+  46: [{ p: [210, 170], e: [20, 70], r: 110, k: 'wing' }, { p: [290, 150], e: [470, 40], r: 110, k: 'wing' }, { p: [250, 290], e: [170, 490], r: 90, k: 'sway' }],
   41: [{ p: [216, 121], e: [41, 16], r: 92, k: 'wing' }, { p: [403, 121], e: [573, 22], r: 92, k: 'wing' }, { p: [178, 181], e: [8, 93], r: 52, k: 'arm', a: .6 }, { p: [447, 181], e: [518, 132], r: 46, k: 'raise' }],
   21: [{ p: [190, 175], e: [40, 90], r: 135, k: 'wing' }, { p: [270, 260], e: [360, 90], r: 62, k: 'head' }, { p: [240, 430], e: [330, 492], r: 50, k: 'sway' }],
   23: [{ p: [207, 205], e: [254, 78], r: 58, k: 'raise' }, { p: [152, 205], e: [84, 268], r: 42, k: 'arm' }],
@@ -212,7 +222,7 @@ function cinematic(o) {
     const g = cv.getContext('2d');
     const src = o.getSrc(), manga = src && (o.rarity >= 4 || (o.rarity >= 3 && !o.foe)) ? mangaOf(o.n + (o.proc ? 'p' : ''), src) : null;
     const pal = PAL[o.el], sc = o.scene;
-    const MD = o.rarity >= 5 ? 1.6 : o.rarity >= 4 ? 1.25 : (o.rarity >= 3 && !o.foe) ? 1.05 : 0, SD = o.rarity >= 5 ? 2.4 : o.rarity >= 4 ? 2.1 : 1.8, ID = o.impact ? ((window.BIG_IMPACT && window.BIG_IMPACT[o.n]) ? window.BIG_IMPACT[o.n].d : (o.rarity >= 5 ? 2.1 : 1.8)) : 0, D = MD + SD + ID + .25;
+    const MD = o.rarity >= 5 ? 1.6 : o.rarity >= 4 ? 1.25 : (o.rarity >= 3 && !o.foe) ? 1.05 : 0, SD = o.rarity >= 6 ? 2.9 : o.rarity >= 5 ? 2.4 : o.rarity >= 4 ? 2.1 : 1.8, ID = o.impact ? ((window.BIG_IMPACT && window.BIG_IMPACT[o.n]) ? window.BIG_IMPACT[o.n].d : (o.rarity >= 5 ? 2.1 : 1.8)) : 0, D = MD + SD + ID + .25;
     const T0 = performance.now();
     function drawSrc(img, x, y, h, flip) { if (!img) return; const s = h / img.height; g.save(); g.translate(x, y); g.scale(flip ? -s : s, s); g.drawImage(img, -img.width / 2, -img.height); g.restore(); }
     function frame(now) { try { frame2(now); } catch (e) { console.error(e); g.restore && g.setTransform(1, 0, 0, 1, 0, 0); } if ((now - T0) / 1000 < D) requestAnimationFrame(frame); else { cv.style.display = 'none'; if (o._hid && !o._shown) { o._shown = 1; o.impact.hide && o.impact.hide(false); } res(); } }
@@ -242,7 +252,7 @@ function cinematic(o) {
         if (s3 > 0) { const bs = .6 + .4 * ease(s3); g.save(); g.translate(W * .17, H * .76); g.scale(bs, bs); bubble(g, 0, 0, W * .27, H * .3, true); vtext(g, o.line.slice(0, 8), 8, -H * .1, 15, '#000'); if (o.line.length > 8) vtext(g, o.line.slice(8, 16), -12, -H * .1, 15, '#000'); g.restore(); }
         const s4 = seg(k, .52, .65);
         if (s4 > 0) for (let i = 0; i < 4; i++) sfx(g, 'ゴ', W * (.12 + i * .05), H * (.14 + i * .07), 40 + i * 6, '#555', -.2, .6 + .4 * ease(s4) + .04 * S(t * 30 + i));
-        if (o.rarity >= 5 && k > .6) { const u = ease(seg(k, .6, .75)); g.save(); g.translate(W * .78, H * .5); g.rotate(-.15); g.scale(2 - u, 2 - u); g.globalAlpha = u; g.fillStyle = '#c8960a'; g.strokeStyle = '#000'; g.lineWidth = 4; g.beginPath(); g.rect(-34, -34, 68, 68); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = '900 26px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('伝', 0, -14); g.fillText('説', 0, 15); g.restore(); }
+        if (o.rarity >= 5 && k > .6) { const u = ease(seg(k, .6, .75)); g.save(); g.translate(W * .78, H * .5); g.rotate(-.15); g.scale(2 - u, 2 - u); g.globalAlpha = u; if (o.rarity >= 6) { const rg = g.createLinearGradient(-34, -34, 34, 34); ['#ff5a5a', '#ffe14a', '#5aff8a', '#5ac8ff', '#ff5ac8'].forEach((c, i) => rg.addColorStop(i / 4, c)); g.fillStyle = rg; g.shadowColor = '#fff'; g.shadowBlur = 16; } else g.fillStyle = '#c8960a'; g.strokeStyle = '#000'; g.lineWidth = 4; g.beginPath(); g.rect(-34, -34, 68, 68); g.fill(); g.stroke(); g.shadowBlur = 0; g.fillStyle = '#fff'; g.font = '900 26px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = '#000'; const L = o.rarity >= 6 ? ['神', '話'] : ['伝', '説']; g.strokeText(L[0], 0, -14); g.strokeText(L[1], 0, 15); g.fillText(L[0], 0, -14); g.fillText(L[1], 0, 15); g.restore(); }
         // 次の場面へのワイプ（斜めの黒帯）
         if (k > .9) { const u = seg(k, .9, 1); g.fillStyle = '#000'; g.beginPath(); g.moveTo(W * (1.4 - u * 2.2), 0); g.lineTo(W * (1.9 - u * 2.2), 0); g.lineTo(W * (1.4 - u * 2.2), H); g.lineTo(W * (.9 - u * 2.2), H); g.fill(); }
       } else if (t < MD + SD) {
@@ -256,15 +266,15 @@ function cinematic(o) {
         g.save(); g.translate(lerp(-W, 0, nb), 0); g.fillStyle = 'rgba(0,0,0,.65)'; g.beginPath(); g.moveTo(0, H * .9); g.lineTo(W * .86, H * .9); g.lineTo(W * .8, H * .97); g.lineTo(0, H * .97); g.fill();
         g.font = '900 13px "M PLUS Rounded 1c",sans-serif'; g.textBaseline = 'middle'; g.fillStyle = pal[1]; g.fillText(o.name, 12, H * .915);
         g.font = '900 20px "M PLUS Rounded 1c",sans-serif'; g.fillStyle = '#fff'; g.fillText(o.skill, 12, H * .95);
-        g.fillStyle = o.rarity >= 5 ? '#ffd23f' : o.rarity >= 4 ? '#d8b8ff' : '#bfe9ff'; g.font = '900 12px sans-serif'; g.fillText('★'.repeat(o.rarity), W * .62, H * .93); g.restore();
-        if (o.rarity >= 5) { g.save(); g.strokeStyle = '#ffd23f'; g.lineWidth = 6; g.shadowColor = '#ffd23f'; g.shadowBlur = 16; g.strokeRect(3, 3, W - 6, H - 6); g.restore(); }
+        g.fillStyle = o.rarity >= 6 ? '#ff9df0' : o.rarity >= 5 ? '#ffd23f' : o.rarity >= 4 ? '#d8b8ff' : '#bfe9ff'; g.font = '900 12px sans-serif'; g.fillText('★'.repeat(o.rarity), W * .62, H * .93); g.restore();
+        if (o.rarity === 5) { g.save(); g.strokeStyle = '#ffd23f'; g.lineWidth = 6; g.shadowColor = '#ffd23f'; g.shadowBlur = 16; g.strokeRect(3, 3, W - 6, H - 6); g.restore(); }
       } else if (t < MD + SD + ID) {
         // ===== 敵に当たる場面 =====
         const k = (t - MD - SD) / ID;
         if (o.impact.field) { g.clearRect(0, 0, W, H); if (!o._hid) { o._hid = 1; o.impact.hide && o.impact.hide(true); } }
         g.save(); try { window.IMPACT(g, W, H, t, k, { ...o.impact, ref: o.impact, n: o.n, rarity: o.rarity, attacker: src }); } catch (e) { console.error(e); } g.restore();
         if (k < .08) { g.fillStyle = `rgba(0,0,0,${1 - k / .08})`; g.fillRect(0, 0, W, H); }
-        if (o.rarity >= 5) { g.save(); g.strokeStyle = '#ffd23f'; g.lineWidth = 6; g.shadowColor = '#ffd23f'; g.shadowBlur = 16; g.strokeRect(3, 3, W - 6, H - 6); g.restore(); }
+        if (o.rarity === 5) { g.save(); g.strokeStyle = '#ffd23f'; g.lineWidth = 6; g.shadowColor = '#ffd23f'; g.shadowBlur = 16; g.strokeRect(3, 3, W - 6, H - 6); g.restore(); }
       } else {
         const k = (t - MD - SD - ID) / .25; if (o.impact && o.impact.field) { g.clearRect(0, 0, W, H); g.fillStyle = `rgba(6,4,16,${.4 * (1 - k)})`; g.fillRect(0, 0, W, H); if (o._hid && !o._shown) { o._shown = 1; o.impact.hide && o.impact.hide(false); } } else { g.fillStyle = `rgba(0,0,0,${1 - k})`; g.fillRect(0, 0, W, H); }
       }
