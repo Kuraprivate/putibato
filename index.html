@@ -503,6 +503,12 @@ body.menu #app{display:none}
 </div>
 <div id="toast"></div>
 <div id="ov"></div>
+<script>
+/* スマホ向けの軽量モード（初期値：スマホなら軽い） */
+window.PHONE=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/.test(navigator.userAgent);
+window.LITE=(()=>{try{const v=localStorage.getItem('pochi_lite');if(v!=null)return v==='1'}catch(e){}return PHONE})();
+if(window.LITE){const P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,'shadowBlur');Object.defineProperty(P,'shadowBlur',{get(){return d.get.call(this)},set(v){d.set.call(this,v*.4)},configurable:true});}
+</script>
 <script src="chars.js"></script>
 <script src="chars2.js"></script>
 <script src="art.js"></script>
@@ -602,7 +608,13 @@ NEW.forEach(h=>h.rar=RAR[h.num]||3);OLD.forEach(h=>h.rar=2);
 const ROSTER=[...NEW,...OLD];
 const RM={2:.75,3:1.25,4:2,5:2.8,6:3.8},RA={2:.75,3:1.3,4:2.2,5:3.2,6:4.4},SKR={2:.85,3:1,4:1.15,5:1.3,6:1.5}; // レア度ごとの体力・攻撃・必殺技の倍率
 // ---- アカウント（通常／開発者） ----
-let ACCOUNT='main';try{ACCOUNT=localStorage.getItem('pochi_account')==='dev'?'dev':'main'}catch(e){}
+let ACCOUNT='main';try{localStorage.removeItem('pochi_account')}catch(e){}
+/* 開発者モード：パスワードそのものはどこにも書かない（PBKDF2の結果をさらにSHA-256したものだけを持つ） */
+const DEV_SALT='677fad374a23e3cb2724f0371a9ab1b9',DEV_V='6c6a718287641782af060bb838ed3db014acc62004b7bf3cae840406994a2fc3';
+const hx2b=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),b2hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function devOk(k){try{return !!k&&/^[0-9a-f]{64}$/.test(k)&&b2hx(await crypto.subtle.digest('SHA-256',hx2b(k)))===DEV_V}catch(e){return false}}
+async function devKey(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC').replace(/\s+/g,'')),'PBKDF2',false,['deriveBits']);return b2hx(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hx2b(DEV_SALT),iterations:300000,hash:'SHA-256'},km,256))}
+const devStored=()=>{try{return localStorage.getItem('pochi_devkey')}catch(e){return null}};
 const saveKey=()=>ACCOUNT==='dev'?'pochi_save_dev':'pochi_save3';
 let SAVE;
 function loadSave(){
@@ -644,10 +656,10 @@ function syncScreen(){
   $('#cpc').onclick=async()=>{const t=$('#cout').value;if(!t){toast('先にコードを発行してね');return}try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch(e){$('#cout').select();document.execCommand&&document.execCommand('copy');toast('コピーしました')}};
   $('#rdc').onclick=async()=>{let o;try{o=await readCode($('#cin').value)}catch(e){toast('コードが正しくありません');return}
     if(!confirm('この端末のデータを、コードのデータで上書きします。よろしいですか？'))return;
-    ACCOUNT=o.a==='dev'?'dev':'main';try{localStorage.setItem('pochi_account',ACCOUNT)}catch(e){}SAVE={coins:300,own:{},clear:{},art:true,party:[],...o.s};save();if(CLOUD.ok)cloudWatch();toast('データを引き継ぎました！');home()};
+    if(o.a==='dev'&&ACCOUNT!=='dev'){toast('このコードは読み込めません');return}SAVE={coins:300,own:{},clear:{},art:true,party:[],...o.s};save();if(CLOUD.ok)cloudWatch();toast('データを引き継ぎました！');home()};
   $('#bk').onclick=home;
 }
-function setAccount(a){ACCOUNT=a;try{localStorage.setItem('pochi_account',a)}catch(e){}loadSave();save();if(CLOUD.ok){cloudDoc().get().then(s=>{if(s.exists)adoptRemote(s.data())}).catch(()=>{});cloudWatch()}}
+function setAccount(a){ACCOUNT=a;if(a!=='dev'){try{localStorage.removeItem('pochi_devkey')}catch(e){}}loadSave();save();if(CLOUD.ok){cloudDoc().get().then(s=>{if(s.exists)adoptRemote(s.data())}).catch(()=>{});cloudWatch()}}
 const LV_MAX=10;const lvOf=h=>Math.max(1,Math.min(LV_MAX,SAVE.own[h.id]||1));const lbOf=h=>lvOf(h)-1;
 const statHP=h=>Math.round(h.hp*RM[h.rar]*(1+.08*lbOf(h))),statATK=h=>Math.round(h.atk*RA[h.rar]*(1+.08*lbOf(h)));
 const lvHTML=h=>`<span class="lv${lvOf(h)>=LV_MAX?' max':''}">Lv${lvOf(h)>=LV_MAX?'MAX':lvOf(h)}</span>`;
@@ -705,7 +717,7 @@ function face(h,body=false,dir=0){
 }
 const pad=n=>String(n).padStart(2,'0');
 const ICON_CACHE={},BODY_CACHE={};
-const AO=n=>SAVE.art||!(window.CHARS&&CHARS[n]); // 図形版がないキャラはいつもイラスト
+const AO=n=>PHONE||SAVE.art||!(window.CHARS&&CHARS[n]); // 図形版がないキャラはいつもイラスト
 function renderIcon(n){if(ICON_CACHE[n])return ICON_CACHE[n];const cv=document.createElement('canvas');cv.width=cv.height=112;const g=cv.getContext('2d'),ic=CHARS[n].ic,s=50/ic[2];g.translate(56-ic[0]*s,56-ic[1]*s);g.scale(s,s);drawChar(g,n,.4,'idle',0);return ICON_CACHE[n]=cv.toDataURL()}
 function renderBody(n){if(BODY_CACHE[n])return BODY_CACHE[n];const cv=document.createElement('canvas');cv.width=200;cv.height=180;const g=cv.getContext('2d'),s=150/CHARS[n].h;g.translate(100,172);g.scale(-s,s);drawChar(g,n,.4,'idle',0);return BODY_CACHE[n]=cv.toDataURL()}
 const iconHTML=h=>h.num?`<img src="${AO(h.num)?`icons/c${pad(h.num)}.webp`:renderIcon(h.num)}" alt="">`:face(h);
@@ -718,10 +730,11 @@ function spriteHTML(h,side,pose){
 
 /* ---------- live character canvases ---------- */
 NEW.forEach(h=>ART_API.load(h.num,EL[h.el].c));
-const T0=performance.now();
+const T0=performance.now();let LF=0;
 function liveLoop(now){
-  const t=(now-T0)/1000,dpr=Math.min(2,devicePixelRatio||1);
+  const t=(now-T0)/1000,dpr=Math.min(LITE?1.5:2,devicePixelRatio||1);LF++;
   document.querySelectorAll('canvas.cv').forEach(cv=>{
+    if(LITE&&LF%2&&!cv.dataset.pose&&!(cv._u&&cv._u.pose&&now<cv._u.pose.t0+cv._u.pose.dur))return;
     const n=+cv.dataset.n,ch=CHARS[n]||{h:100};
     const W=cv.offsetWidth,H=cv.offsetHeight;if(!W||!H)return;
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -744,7 +757,7 @@ function setPose(u,k,dur){if(!u)return;if(k==='hit'&&u.pose&&performance.now()<u
 
 /* ---------- FX engine ---------- */
 const cv=$('#fxc'),g2=cv.getContext('2d');let FXL=[],raf=0,last=0,CW=0,CH=0;
-function fitCanvas(){const r=$('#app').getBoundingClientRect(),d=devicePixelRatio||1;CW=r.width;CH=r.height;cv.width=CW*d;cv.height=CH*d;cv.style.width=CW+'px';cv.style.height=CH+'px';g2.setTransform(d,0,0,d,0,0)}
+function fitCanvas(){const r=$('#app').getBoundingClientRect(),d=Math.min(LITE?1.5:2,devicePixelRatio||1);CW=r.width;CH=r.height;cv.width=CW*d;cv.height=CH*d;cv.style.width=CW+'px';cv.style.height=CH+'px';g2.setTransform(d,0,0,d,0,0)}
 function addFx(o){o.t=0;FXL.push(o);if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}return o}
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;g2.clearRect(0,0,CW,CH);
@@ -1473,6 +1486,14 @@ boardEl.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse')return;c
 boardEl.addEventListener('pointerleave',clearHL);
 
 /* ---------- screens ---------- */
+function devPrompt(){
+  overlay(`<h2>コード入力</h2><input id="dvp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font:700 18px monospace;padding:10px;border-radius:10px;border:2px solid #fff4;background:#120828;color:#fff;margin:8px 0"><button class="big" id="dvo">OK</button><button class="big sub2" id="dvc">とじる</button>`);
+  let busy=false,tries=0;$('#dvc').onclick=hideOverlay;
+  $('#dvo').onclick=async()=>{if(busy)return;busy=true;$('#dvo').textContent='…';
+    const k=await devKey($('#dvp').value||'');
+    if(await devOk(k)){try{localStorage.setItem('pochi_devkey',k)}catch(e){}hideOverlay();setAccount('dev');toast('開発者モード');home()}
+    else{tries++;await new Promise(r=>setTimeout(r,800*tries));$('#dvp').value='';$('#dvo').textContent='OK';toast('ちがいます')}busy=false};
+}
 function overlay(html){const o=$('#ov');o.classList.remove('screen');document.body.classList.remove('menu');o.innerHTML=`<div class="panel">${html}</div>`;o.classList.remove('hide');return o.firstChild}
 // メニュー画面（バトル画面を隠して、専用の画面として出す）
 function screen(html,cls){const o=$('#ov');document.body.classList.add('menu');o.classList.add('screen');o.innerHTML=`<div class="panel ${cls||''}">${html}</div>`;o.classList.remove('hide');o.scrollTop=0;return o.firstChild}
@@ -1544,10 +1565,11 @@ function home(){
     <button class="tile t-party" id="m3"><span class="tt">パーティ</span><span class="ts">${lineup.length}体</span></button>
     <button class="tile t-how" id="m4"><span class="tt">あそびかた</span></button>
    </div>
-   <div class="hset"><button id="m7">データ連携</button><button id="m8">チュートリアル</button><button id="m5">見た目：${SAVE.art?'イラスト':'図形'}</button><button id="m6">${ACCOUNT==='dev'?'通常アカウントにもどす':'開発者アカウントへ'}</button></div></div>`,'home');
+   <div class="hset"><button id="m7">データ連携</button><button id="m8">チュートリアル</button>${PHONE?'':`<button id="m5">見た目：${SAVE.art?'イラスト':'図形'}</button>`}${ACCOUNT==='dev'?'<button id="m6">通常アカウントにもどす</button>':''}</div></div>`,'home');
   $('#m1').onclick=()=>stageSelect('story');$('#mk').onclick=()=>stageSelect('kourin');$('#m2').onclick=gachaScreen;$('#m3').onclick=()=>partyScreen(home);$('#m4').onclick=howTo;
-  $('#m5').onclick=()=>{SAVE.art=!SAVE.art;save();home()};$('#m7').onclick=syncScreen;$('#m8').onclick=()=>startTutorial();
-  $('#m6').onclick=()=>{if(ACCOUNT==='dev'){setAccount('main');toast('通常アカウントにもどしました');home()}else{setAccount('dev');toast('開発者アカウントに切りかえました（全キャラ・全ステージ解放）');home()}};
+  if($('#m5'))$('#m5').onclick=()=>{SAVE.art=!SAVE.art;save();home()};$('#m7').onclick=syncScreen;$('#m8').onclick=()=>startTutorial();
+  if($('#m6'))$('#m6').onclick=()=>{setAccount('main');toast('通常アカウントにもどしました');home()};
+  {const rk=$('.htop .rank');if(rk){let n=0,tm=0;rk.onclick=()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(++n>=7){n=0;if(ACCOUNT!=='dev')devPrompt()}}}}
 }
 function howTo(){
   screen(`<h2>あそびかた</h2><ul>
@@ -1685,7 +1707,7 @@ function stageClear(){
   $('#sl').onclick=()=>stageSelect(S.kind);$('#gc').onclick=gachaScreen;$('#hm').onclick=home;
 }
 newGame(savedParty());st.over=true;
-home();setTimeout(()=>{BOOT=false;if(ACCOUNT==='main'&&!SAVE.tut)tutorialAsk()},300);
+home();(async()=>{const k=devStored();if(k){if(await devOk(k)){setAccount('dev');home()}else{try{localStorage.removeItem('pochi_devkey')}catch(e){}}}setTimeout(()=>{BOOT=false;if(ACCOUNT==='main'&&!SAVE.tut)tutorialAsk()},300)})();
 window.__dbg={rollOne,rollOf,GACHA,stageClear:()=>stageClear(),stages:()=>STAGES,roster:()=>ROSTER,setH:(p,n)=>{const h=ROSTER.find(x=>x.num===n);p.h={...h,hp:p.h.hp,atk:p.h.atk,el:p.h.el}},board:()=>board,divs,paint,st:()=>st,party:()=>party,foes:()=>foes,FXD,ctx,runFx,doSkill,setPose,attack,executeTurn,spawnWave,enemyAct,waveClear,enemyPhase,gachaShow};
 }
 </script>

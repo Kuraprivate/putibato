@@ -140,7 +140,7 @@ function drawArt(g, n, face, t, k, p, side, box, dpr) {
   // 剣の軌跡
   if (R) { const tr = g.canvas._tr || (g.canvas._tr = []), fast = (k === 'atk' && p > .28 && p < .5) || (k === 'waza' && p > .33 && p < .56); if (fast) tr.push({ tip: wpn.tip, base: wpn.base, t }); while (tr.length && t - tr[0].t > .14) tr.shift();
     if (tr.length > 1) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i], kk = 1 - (t - b.t) / .14; g.fillStyle = `rgba(255,${130 + kk * 110 | 0},${50 + kk * 60 | 0},${kk * .7})`; g.beginPath(); g.moveTo(a.base[0], a.base[1]); g.lineTo(a.tip[0], a.tip[1]); g.lineTo(b.tip[0], b.tip[1]); g.lineTo(b.base[0], b.base[1]); g.closePath(); g.fill(); } g.restore(); } }
-  const fine = (BN || R) && k !== 'idle'; GC = fine ? 10 : 7; GR = fine ? 15 : 11;
+  const fine = (BN || R) && k !== 'idle'; if (window.LITE) { GC = fine ? 6 : 4; GR = fine ? 9 : 6; } else { GC = fine ? 10 : 7; GR = fine ? 15 : 11; }
   // いったん1枚に描いてから、色をつけた残像・光を重ねる（網目が出ないように）
   const cv = g.canvas, B = cv._buf || (cv._buf = document.createElement('canvas')), T2 = cv._tb || (cv._tb = document.createElement('canvas'));
   if (B.width !== cv.width || B.height !== cv.height) { B.width = T2.width = cv.width; B.height = T2.height = cv.height; }
@@ -148,7 +148,7 @@ function drawArt(g, n, face, t, k, p, side, box, dpr) {
   mesh(b, im, iw, ih, def, 1); if (wpn) { const gg = g; g = b; drawWpn(A.part, 1); g = gg; }
   const tinted = (col) => { const tb = T2.getContext('2d'); tb.setTransform(1, 0, 0, 1, 0, 0); tb.globalCompositeOperation = 'copy'; tb.drawImage(B, 0, 0); tb.globalCompositeOperation = 'source-atop'; tb.fillStyle = col; tb.fillRect(0, 0, T2.width, T2.height); tb.globalCompositeOperation = 'source-over'; return T2; };
   const put = (src, alpha, ox, scl) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; if (scl) { const m = g.canvas, cx = m.width / 2, cy = m.height * .9; g.translate(cx, cy); g.scale(scl, scl); g.translate(-cx, -cy); } g.drawImage(src, ox || 0, 0); g.restore(); };
-  if (aura > 0) { const tc = tinted(A.col || '#ffffff'); g.save(); g.filter = `blur(${6 * U}px)`; put(tc, .7 * aura, 0, 1.07 + .04 * S(t * 12)); g.filter = 'none'; g.restore(); }
+  if (aura > 0) { const tc = tinted(A.col || '#ffffff'); g.save(); if (!window.LITE) g.filter = `blur(${6 * U}px)`; put(tc, .7 * aura, 0, 1.07 + .04 * S(t * 12)); g.filter = 'none'; g.restore(); }
   if (ghost > 0) { const tc = tinted(A.col || '#ffffff'); put(tc, .32 * ghost, -dir * 18 * U); put(tc, .16 * ghost, -dir * 36 * U); }
   put(B, 1, 0);
   if (flash > 0) put(tinted('#ffffff'), .8 * flash, 0);
